@@ -1,70 +1,193 @@
 @charset 'utf-8';
 
-/* 메인서식 */
-.create{
-  padding: 0 1%;
-  >p{
+// ========================================
+// 1. 공통 변수
+// ========================================
+
+// 폰트
+$fontEng: 'Barlow Condensed', 'Arial Narrow',
+          'Arial', sans-serif;
+
+// 색상
+$colorMain: #670018;
+$colorPoint: #EC008C;
+$colorWhite: #ffffff;
+$colorLine: #c6c6c6;
+$colorShadow: #333333;
+
+// 공통 수치
+$sidePadding: 5%;
+$radius: 15px;
+$productGap: 20px;
+
+
+// ========================================
+// 2. 공통 믹스인
+// ========================================
+
+@mixin btn {
+  border: none;
+  padding: 5px;
+  background: $colorMain;
+  color: $colorWhite;
+  border-radius: 50px;
+}
+
+
+// ========================================
+// 3. 상품 입력 영역
+// ========================================
+
+.create {
+  padding: 0 $sidePadding;
+  box-sizing: border-box;
+
+  // 안내 문구
+  > p {
     font-size: 1.1rem;
-    line-height: 40px;
+    line-height: 1.5;
   }
-  label{
-    display: inline-block;
-    font-weight: bold;
+
+  // 입력 레이블
+  label {
+    display: block;
     width: 130px;
-    line-height: 40px;
+    margin: 20px 0 10px;
+    color: $colorPoint;
+    line-height: 25px;
+    letter-spacing: 0.5px;
+
+    font: {
+      family: $fontEng;
+      size: 1.4rem;
+      weight: 700;
+    }
   }
-  input[type=text]{
+
+  // 상품 입력창
+  input[type="text"] {
+    display: block;
     width: 100%;
-    height: 50px;
-    background: #e9e9e9;
+    height: 30px;
+    padding: 0 0 5px 5px;
+    box-sizing: border-box;
     border: none;
+    border-bottom: 1px solid $colorLine;
   }
-  .submit_btn{
-    background: #00a079;
+
+  // 상품 추가 버튼
+  .submit_btn {
     width: 100%;
-    color: #ffffff;
     height: 50px;
-    margin:10px 0px;
-    font-size: 0.94rem;
+    margin: 20px 0 30px;
+    box-sizing: border-box;
+    border-radius: $radius;
+    background: $colorMain;
+    color: $colorWhite;
+    letter-spacing: -0.3px;
+
+    font: {
+      size: 1rem;
+      weight: 700;
+    }
   }
 }
 
-.product_list{
-  margin-bottom: 0px auto 30px auto;
+
+// ========================================
+// 4. 상품 목록 영역
+// ========================================
+
+.product_list {
   display: flex;
   flex-wrap: wrap;
+  flex: 1;
+  align-content: flex-start;
+  gap: 30px $productGap;
 
-  > li{
-    width: 48.4%;
-    display: inline-block;
-    margin:0px 1.6% 30px 0px;
+  margin: 0;
+  padding: $sidePadding;
+  box-sizing: border-box;
+  list-style: none;
+  background-color: $colorMain;
+  box-shadow: 10px 0 5px $colorShadow;
+
+  // 개별 상품
+  > li {
+    width: calc((100% - #{$productGap}) / 2);
     box-sizing: border-box;
-    img{
+    text-align: center;
+    color: $colorWhite;
+
+    // 상품 이미지 영역
+    .product_img {
+      position: relative;
       width: 100%;
-      transition: .3s;
+      aspect-ratio: 1 / 1;
+      margin-bottom: 10px;
+      overflow: hidden;
+      border-radius: $radius;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .3s;
+
+        &:hover {
+          transform: scale(1.1);
+        }
+      }
     }
-    img:hover{
-      filter: brightness(1.2);
-    }
-    p{
-      font-size: 0.9rem;
-      font-weight: bold;
+
+    // 상품명
+    p {
       line-height: 30px;
+      letter-spacing: -0.3px;
+
+      font: {
+        size: 0.9rem;
+        weight: 600;
+      }
     }
-    .price{
-      color: #ff4141;
-      font-size: 1rem;
-      font-weight: bolder;
-      text-align: right;
+
+    // 상품 가격
+    .price {
+      letter-spacing: 0.5px;
+
+      font: {
+        family: $fontEng;
+        size: 1.5rem;
+        weight: 700;
+      }
     }
   }
 }
-@mixin btn{
-  border: none;
-  padding: 4px 5px;
-  background: rgb(60,165,3);
-  color: #ffffff;
-}
-.del_btn{
+
+
+// ========================================
+// 5. 상품 삭제 버튼
+// ========================================
+
+.del_btn {
   @include btn;
+
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+  cursor: pointer;
+
+  &:hover {
+    background: $colorPoint;
+  }
 }

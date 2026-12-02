@@ -1,66 +1,113 @@
-@charset "UTF-8";
-/* 메인서식 */
 .create {
-  padding: 0 1%;
+  padding: 0 5%;
+  box-sizing: border-box;
 }
 .create > p {
   font-size: 1.1rem;
-  line-height: 40px;
+  line-height: 1.5;
 }
 .create label {
-  display: inline-block;
-  font-weight: bold;
+  display: block;
   width: 130px;
-  line-height: 40px;
+  margin: 20px 0 10px;
+  color: #EC008C;
+  line-height: 25px;
+  letter-spacing: 0.5px;
+  font-family: "Barlow Condensed", "Arial Narrow", "Arial", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
 }
 .create input[type=text] {
+  display: block;
   width: 100%;
-  height: 50px;
-  background: #e9e9e9;
+  height: 30px;
+  padding: 0 0 5px 5px;
+  box-sizing: border-box;
   border: none;
+  border-bottom: 1px solid #c6c6c6;
 }
 .create .submit_btn {
-  background: #00a079;
   width: 100%;
-  color: #ffffff;
   height: 50px;
-  margin: 10px 0px;
-  font-size: 0.94rem;
+  margin: 20px 0 30px;
+  box-sizing: border-box;
+  border-radius: 15px;
+  background: #670018;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .product_list {
-  margin-bottom: 0px auto 30px auto;
   display: flex;
   flex-wrap: wrap;
+  flex: 1;
+  align-content: flex-start;
+  gap: 30px 20px;
+  margin: 0;
+  padding: 5%;
+  box-sizing: border-box;
+  list-style: none;
+  background-color: #670018;
+  box-shadow: 10px 0 5px #333333;
 }
 .product_list > li {
-  width: 48.4%;
-  display: inline-block;
-  margin: 0px 1.6% 30px 0px;
+  width: calc((100% - 20px) / 2);
   box-sizing: border-box;
+  text-align: center;
+  color: #ffffff;
 }
-.product_list > li img {
+.product_list > li .product_img {
+  position: relative;
   width: 100%;
-  transition: 0.3s;
+  aspect-ratio: 1/1;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border-radius: 15px;
 }
-.product_list > li img:hover {
-  filter: brightness(1.2);
+.product_list > li .product_img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  transition: transform 0.3s;
+}
+.product_list > li .product_img img:hover {
+  transform: scale(1.1);
 }
 .product_list > li p {
-  font-size: 0.9rem;
-  font-weight: bold;
   line-height: 30px;
+  letter-spacing: -0.3px;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 .product_list > li .price {
-  color: #ff4141;
-  font-size: 1rem;
-  font-weight: bolder;
-  text-align: right;
+  letter-spacing: 0.5px;
+  font-family: "Barlow Condensed", "Arial Narrow", "Arial", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
 .del_btn {
   border: none;
-  padding: 4px 5px;
-  background: rgb(60, 165, 3);
+  padding: 5px;
+  background: #670018;
   color: #ffffff;
+  border-radius: 50px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+  cursor: pointer;
+}
+.del_btn:hover {
+  background: #EC008C;
 }/*# sourceMappingURL=main.css.map */

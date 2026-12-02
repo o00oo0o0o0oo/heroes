@@ -35,28 +35,28 @@ function Product({ product, onRemove }) {
   // 중괄호 { } 안에는 JavaScript 변수나 함수 실행 결과를 넣을 수 있습니다.
   return (
     <li>
-      {/* public 폴더 기준 이미지 경로를 조합해 상품 이미지를 표시 */}
-      <img
-        src={`${process.env.PUBLIC_URL}/images/${product.image}`}
-        alt={product.name}
-      />
-
-      {/* 상품명 출력 */}
-      <p>상품명 : {product.name}</p>
-
-      {/* formatPrice 함수로 콤마를 붙인 뒤 '원' 단위 텍스트를 연결 */}
-      <p className='price'>상품가격 : {formatPrice(product.price)}원</p>
-
-      {/* 삭제 버튼: 클릭 시 화살표 함수(() => ...)로 감싸서
-          페이지가 처음 열릴 때 바로 실행되지 않고, '클릭할 때만' onRemove(product.id)가 호출되도록 합니다. */}
-      <p>
-        <input
-          type='button'
-          className='del_btn'
-          value='삭제하기'
-          onClick={() => onRemove(product.id)}
+      {/* 상품 이미지 및 삭제 버튼 */}
+      <div className="product_img">
+        <img
+          src={`${process.env.PUBLIC_URL}/images/${product.image}`}
+          alt={product.name}
         />
-      </p>
+
+        <button
+          type="button"
+          className="del_btn"
+          onClick={() => onRemove(product.id)}
+          aria-label="상품 삭제"
+        >
+          <i className="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      {/* 상품명 */}
+      <p>{product.name}</p>
+
+      {/* 상품 가격 */}
+      <p className="price">{formatPrice(product.price)}</p>
     </li>
   );
 }

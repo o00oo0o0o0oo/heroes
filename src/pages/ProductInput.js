@@ -11,7 +11,7 @@ function ProductInput({ image, name, price, onChange, onCreate }) {
 
   // 에러 문구에 적용할 인라인 스타일 객체 (JSX에서는 style에 객체 형태로 전달합니다.)
   const errorStyle = {
-    color: '#ff0000',
+    color: '#EC008C',
     fontSize: '12px',
   };
 
@@ -35,9 +35,9 @@ function ProductInput({ image, name, price, onChange, onCreate }) {
 
     // 2-3) 가격정보 검사: 비어 있는지 확인 -> 숫자(0~9)로만 이루어졌는지 정규식으로 확인
     if (!price.trim()) {
-      newErrors.price = '가격정보를 입력하세요.';
+      newErrors.price = '가격 정보를 입력하세요.';
     } else if (!/^\d+$/.test(price.trim())) {
-      newErrors.price = '가격정보는 숫자만 입력 가능합니다.';
+      newErrors.price = '가격 정보는 숫자만 입력 가능합니다.';
     }
 
     // 모아둔 에러 객체를 errors state에 반영해 화면에 안내 문구가 뜨도록 합니다.
@@ -121,7 +121,7 @@ function ProductInput({ image, name, price, onChange, onCreate }) {
       <p>
         <input
           type='button'
-          value='내용입력'
+          value='상품 추가'
           className='submit_btn'
           onClick={handleClick}
         />
