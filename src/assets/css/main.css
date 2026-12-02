@@ -1,0 +1,66 @@
+@charset "UTF-8";
+/* 메인서식 */
+.create {
+  padding: 0 1%;
+}
+.create > p {
+  font-size: 1.1rem;
+  line-height: 40px;
+}
+.create label {
+  display: inline-block;
+  font-weight: bold;
+  width: 130px;
+  line-height: 40px;
+}
+.create input[type=text] {
+  width: 100%;
+  height: 50px;
+  background: #e9e9e9;
+  border: none;
+}
+.create .submit_btn {
+  background: #00a079;
+  width: 100%;
+  color: #ffffff;
+  height: 50px;
+  margin: 10px 0px;
+  font-size: 0.94rem;
+}
+
+.product_list {
+  margin-bottom: 0px auto 30px auto;
+  display: flex;
+  flex-wrap: wrap;
+}
+.product_list > li {
+  width: 48.4%;
+  display: inline-block;
+  margin: 0px 1.6% 30px 0px;
+  box-sizing: border-box;
+}
+.product_list > li img {
+  width: 100%;
+  transition: 0.3s;
+}
+.product_list > li img:hover {
+  filter: brightness(1.2);
+}
+.product_list > li p {
+  font-size: 0.9rem;
+  font-weight: bold;
+  line-height: 30px;
+}
+.product_list > li .price {
+  color: #ff4141;
+  font-size: 1rem;
+  font-weight: bolder;
+  text-align: right;
+}
+
+.del_btn {
+  border: none;
+  padding: 4px 5px;
+  background: rgb(60, 165, 3);
+  color: #ffffff;
+}/*# sourceMappingURL=main.css.map */

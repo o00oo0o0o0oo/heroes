@@ -1,0 +1,11 @@
+@charset 'utf-8';
+
+$mainColor:#222222;
+$subColor:#A7A7A7;
+$baseFs:12px;
+
+/* 기본서식 */
+*{margin:0;padding:0;}
+ol,ul,li{list-style: none;}
+body{font-family: '맑은 고딕', Arial, sans-serif; font-size: $baseFs; color: $mainColor;}
+a{text-decoration: none;color: $mainColor; font-size: $baseFs;}

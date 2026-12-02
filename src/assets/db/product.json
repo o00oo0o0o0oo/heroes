@@ -1,0 +1,40 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "image": "img1.jpg",
+      "name": "키움 히어로즈 홈 유니폼",
+      "price": "89000"
+    },
+    {
+      "id": 2,
+      "image": "img2.jpg",
+      "name": "키움 히어로즈 원정 유니폼",
+      "price": "89000"
+    },
+    {
+      "id": 3,
+      "image": "img3.jpg",
+      "name": "안우진 마킹 키트",
+      "price": "20000"
+    },
+    {
+      "id": 4,
+      "image": "img4.jpg",
+      "name": "서건창 마킹 키트",
+      "price": "20000"
+    },
+    {
+      "id": 5,
+      "image": "img5.jpg",
+      "name": "히어로즈 응원 깃발",
+      "price": "10000"
+    },
+    {
+      "id": 6,
+      "image": "img6.jpg",
+      "name": "히어로즈 응원봉",
+      "price": "12000"
+    }
+  ]
+}
